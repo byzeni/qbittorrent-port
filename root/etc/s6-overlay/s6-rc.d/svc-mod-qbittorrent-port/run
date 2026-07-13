@@ -13,14 +13,14 @@ done
 echo "qBittorrent is ready"
 
 while true; do
-    gluetun_response=$(curl -s localhost:8000/v1/openvpn/portforwarded)
+    gluetun_response=$(curl -sL localhost:8000/v1/portforward)
     if [ $? -ne 0 ]; then
         echo "Failed to reach Gluetun API"
         sleep 10
         continue
     fi
 
-    gluetun_port=$(echo "$gluetun_response" | jq -r '.port')
+    gluetun_port=$(echo "$gluetun_response" | jq -r '.ports[0] // .port')
 
     if [ -z "$gluetun_port" ] || [ "$gluetun_port" == "null" ] || [ "$gluetun_port" == "0" ]; then
         echo "No valid port from Gluetun (got: $gluetun_port)"
