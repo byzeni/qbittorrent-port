@@ -7,7 +7,7 @@ This mod adds a script that automatically retrieves the forwarded port from Glue
 - Port forwarding is enabled in Gluetun.
 
 ## Setup
-1. Add `DOCKER_MODS=ghcr.io/zernico/qbittorrent-port:latest` to your qBittorrent Docker environment variables.
+1. Add `DOCKER_MODS=ghcr.io/byzeni/qbittorrent-port:latest` to your qBittorrent Docker environment variables.
 
 2. Make sure gluetun is running and has successfully forwarded a port.
 
